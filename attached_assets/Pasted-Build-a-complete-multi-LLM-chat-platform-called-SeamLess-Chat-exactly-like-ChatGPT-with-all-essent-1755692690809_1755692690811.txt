@@ -1,0 +1,101 @@
+Build a complete multi-LLM chat platform called "SeamLess Chat" exactly like ChatGPT with all essential pages:
+
+AUTHENTICATION PAGES:
+- Login page with email/password, "Remember me", social login options
+- Signup page with email/password/confirm password, terms acceptance  
+- Forgot password page with email input and reset link functionality
+- Password reset page (from email link) with new password input
+- Email verification page and flow
+
+MAIN APPLICATION PAGES:
+- Dashboard/Chat interface (main chat page like ChatGPT)
+- Profile page with user info, avatar upload, preferences
+- Settings page with account settings, theme, language
+- Subscription/Billing page (if implementing paid features)
+- Help/Support page with FAQ and contact
+
+CHAT FUNCTIONALITY:
+- ChatGPT-like interface with clean, modern design
+- Support for multiple AI providers: OpenAI, Anthropic Claude, and Groq
+- Automatic failover system that switches between providers when one fails
+- Real-time streaming chat responses with typing indicators
+- Sidebar with chat history, create new chat, delete chats
+- Edit and regenerate messages
+- Export chat conversations
+- Search through chat history
+
+FAILOVER SYSTEM:
+- Try providers in priority order: 1) Groq 2) OpenAI 3) Claude  
+- When provider fails, automatically switch to next available
+- Show user notification: "Switched to Claude (OpenAI quota exceeded)"
+- Preserve conversation context when switching
+- Track usage and failures per provider
+
+ADMIN PANEL:
+- Admin dashboard with user management
+- API key management for each provider
+- Usage statistics and analytics
+- Provider health monitoring
+- System logs and error tracking
+- User activity monitoring
+
+USER PROFILE FEATURES:
+- Edit profile (name, email, avatar)
+- Change password
+- Account preferences (theme, language, default AI model)
+- Usage statistics (messages sent, providers used)
+- Account deletion option
+- Export user data
+
+TECHNICAL REQUIREMENTS:
+- Next.js 14 with App Router
+- PostgreSQL database with proper relationships
+- NextAuth.js for complete authentication flow
+- Email service integration (Resend or SendGrid)
+- File upload for avatars (Cloudinary or local)
+- Real-time streaming with Server-Sent Events
+- Mobile-responsive design with Tailwind CSS
+- Environment variables for all API keys
+- Proper error handling and loading states
+
+UI/UX EXACTLY LIKE CHATGPT:
+- Dark/light mode toggle in sidebar
+- Collapsible sidebar with chat history
+- Message bubbles (user right, AI left)
+- Typing indicators and message status
+- Send button and enter-to-send
+- Stop generation button
+- Copy message button
+- Provider indicator showing current AI
+- Professional, clean ChatGPT-style design
+- Smooth animations and transitions
+
+DATABASE SCHEMA:
+- users (id, email, password, name, avatar, preferences, created_at)
+- conversations (id, user_id, title, created_at, updated_at)
+- messages (id, conversation_id, role, content, provider, tokens, created_at)
+- providers (id, name, type, api_key, priority, status, usage_stats)
+- user_sessions for authentication
+
+SECURITY & FEATURES:
+- Secure password hashing
+- Rate limiting on API calls
+- Input validation and sanitization
+- CSRF protection
+- Session management
+- Email verification required
+- Password strength requirements
+- Account lockout after failed attempts
+
+PAGES STRUCTURE:
+/login - Login form
+/signup - Registration form  
+/forgot-password - Password reset request
+/reset-password/[token] - Password reset form
+/verify-email/[token] - Email verification
+/chat - Main chat interface (protected)
+/profile - User profile management (protected)
+/settings - Account settings (protected)
+/admin - Admin panel (admin only)
+
+Make it production-ready with comprehensive error handling, loading states, form validation, and professional ChatGPT-level styling and user experience.
