@@ -14,14 +14,18 @@ import Settings from "@/pages/settings";
 import Admin from "@/pages/admin";
 import AdminPanel from "@/pages/admin-panel";
 import AdminLogin from "@/pages/admin-login";
+import Signup from "@/pages/signup";
+import Login from "@/pages/login";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
 
   return (
     <Switch>
-      {/* Admin login route - always accessible */}
+      {/* Public routes - always accessible */}
       <Route path="/admin-login" component={AdminLogin} />
+      <Route path="/signup" component={Signup} />
+      <Route path="/login" component={Login} />
       
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />

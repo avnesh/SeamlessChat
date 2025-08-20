@@ -13,7 +13,7 @@ export default function Landing() {
             <h1 className="text-2xl font-bold text-[#10A37F]">SeamLess Chat</h1>
           </div>
           <Button 
-            onClick={() => window.location.href = '/api/login'}
+            onClick={() => window.location.href = '/login'}
             className="bg-[#10A37F] hover:bg-[#19C37D] text-white"
             data-testid="button-login"
           >
@@ -34,18 +34,20 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg"
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => window.location.href = '/signup'}
               className="bg-[#10A37F] hover:bg-[#19C37D] text-white px-8 py-4 text-lg"
               data-testid="button-get-started"
             >
-              Get Started Free
+              Sign Up Free
             </Button>
             <Button 
               size="lg" 
               variant="outline"
+              onClick={() => window.location.href = '/login'}
               className="px-8 py-4 text-lg border-[#10A37F] text-[#10A37F] hover:bg-[#10A37F] hover:text-white"
+              data-testid="button-login"
             >
-              Learn More
+              Sign In
             </Button>
           </div>
         </div>
@@ -152,7 +154,7 @@ export default function Landing() {
           </p>
           <Button 
             size="lg"
-            onClick={() => window.location.href = '/api/login'}
+            onClick={() => window.location.href = '/signup'}
             className="bg-white text-[#10A37F] hover:bg-slate-100 px-8 py-4 text-lg font-semibold"
             data-testid="button-start-chatting"
           >
