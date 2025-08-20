@@ -20,13 +20,13 @@ export function useChat(conversationId?: string) {
   const eventSourceRef = useRef<EventSource | null>(null);
 
   // Fetch conversations list
-  const { data: conversations } = useQuery({
+  const { data: conversations = [] } = useQuery<Conversation[]>({
     queryKey: ["/api/conversations"],
     staleTime: 30000,
   });
 
   // Fetch current conversation
-  const { data: currentConversation } = useQuery({
+  const { data: currentConversation } = useQuery<any>({
     queryKey: ["/api/conversations", conversationId],
     enabled: !!conversationId,
     staleTime: 10000,

@@ -45,6 +45,13 @@ export default function Chat() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
+  // Auto-create new chat if user doesn't have any conversations and no specific chat is selected
+  useEffect(() => {
+    if (isAuthenticated && conversations && conversations.length === 0 && !conversationId) {
+      handleNewChat();
+    }
+  }, [isAuthenticated, conversations, conversationId]);
+
   const handleNewChat = async () => {
     try {
       const conversation = await createConversation();

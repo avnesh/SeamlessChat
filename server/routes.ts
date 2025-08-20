@@ -118,16 +118,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin routes
-  app.get('/api/admin/users', isAuthenticated, async (req: any, res) => {
+  // Admin middleware
+  const isAdmin = async (req: any, res: any, next: any) => {
     try {
       const userId = req.user.claims.sub;
-      const currentUser = await storage.getUser(userId);
+      const user = await storage.getUser(userId);
       
-      if (!currentUser?.isAdmin) {
+      if (!user?.isAdmin) {
         return res.status(403).json({ message: "Admin access required" });
       }
+      
+      next();
+    } catch (error) {
+      res.status(500).json({ message: "Failed to verify admin status" });
+    }
+  };
 
+  // Admin routes
+  app.get('/api/admin/users', isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
       const users = await storage.getAllUsers();
       res.json(users);
     } catch (error) {
@@ -135,15 +144,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/admin/users/:id/admin', isAuthenticated, async (req: any, res) => {
+  app.get('/api/admin/user-chats/:userId', isAuthenticated, isAdmin, async (req: any, res) => {
     try {
-      const currentUserId = req.user.claims.sub;
-      const currentUser = await storage.getUser(currentUserId);
-      
-      if (!currentUser?.isAdmin) {
-        return res.status(403).json({ message: "Admin access required" });
-      }
+      const { userId } = req.params;
+      const conversations = await chatService.getUserConversations(userId);
+      res.json(conversations);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch user conversations" });
+    }
+  });
 
+  app.patch('/api/admin/users/:id/admin', isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
       const { isAdmin } = req.body;
       const user = await storage.updateUserAdmin(req.params.id, isAdmin);
       res.json(user);
@@ -152,15 +164,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/admin/providers/:id', isAuthenticated, async (req: any, res) => {
+  app.post('/api/admin/providers', isAuthenticated, isAdmin, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const currentUser = await storage.getUser(userId);
-      
-      if (!currentUser?.isAdmin) {
-        return res.status(403).json({ message: "Admin access required" });
-      }
+      const providerData = req.body;
+      const provider = await storage.upsertProvider(providerData);
+      res.json(provider);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create provider" });
+    }
+  });
 
+  app.patch('/api/admin/providers/:id', isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
       const { status, priority, apiKeyEncrypted } = req.body;
       const provider = await storage.getProvider(req.params.id);
       
@@ -169,10 +184,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const updatedProvider = await storage.upsertProvider({
-        ...provider,
+        name: provider.name,
+        type: provider.type,
         status,
         priority,
         apiKeyEncrypted,
+        usageStats: provider.usageStats || {},
       });
 
       res.json(updatedProvider);
@@ -188,8 +205,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 async function initializeDefaultProviders() {
   const defaultProviders = [
     {
-      name: 'Groq',
-      type: 'groq',
+      name: 'Claude',
+      type: 'anthropic',
       priority: 1,
       status: 'active' as const,
       usageStats: {},
@@ -202,8 +219,8 @@ async function initializeDefaultProviders() {
       usageStats: {},
     },
     {
-      name: 'Claude',
-      type: 'anthropic',
+      name: 'Groq',
+      type: 'groq',
       priority: 3,
       status: 'active' as const,
       usageStats: {},
