@@ -1,6 +1,13 @@
 # Overview
 
-SeamLess Chat is a multi-LLM chat platform that provides a ChatGPT-like interface with intelligent failover capabilities across multiple AI providers (Groq, OpenAI, and Claude). The application automatically switches between providers when one fails to ensure uninterrupted conversations. It includes a complete authentication system, admin panel, user management, and provider monitoring features.
+SeamLess Chat is a multi-LLM chat platform that provides a ChatGPT-like interface with intelligent failover capabilities across multiple AI providers (Claude, OpenAI, and Groq). The application automatically switches between providers when one fails to ensure uninterrupted conversations. It includes a complete authentication system, admin panel accessible via special URL, user management, and provider monitoring features.
+
+## Recent Changes (January 2025)
+- **Admin Access System**: Implemented dedicated admin login at `/admin-login` URL with role-based access control
+- **Automatic Chat Creation**: New users automatically get a chat created when they have no conversations
+- **Provider Priority Updated**: Changed failover order to Claude → OpenAI → Groq based on API reliability
+- **Landing Page**: Users see landing page when not authenticated, admins access via special URL
+- **Simplified User Flow**: Regular users go directly to chat, admins access management features via `/admin-login`
 
 # User Preferences
 
